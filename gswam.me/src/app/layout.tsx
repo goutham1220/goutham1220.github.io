@@ -1,15 +1,14 @@
 import type { Metadata, Viewport } from "next";
-import { Inter, Instrument_Serif } from "next/font/google";
+import { Cormorant_Garamond } from "next/font/google";
 import Link from "next/link";
 import { Nav } from "@/components/Nav";
 import { links, site } from "@/data/site";
 import "./globals.css";
 
-const inter = Inter({ variable: "--font-inter", subsets: ["latin"] });
-const instrument = Instrument_Serif({
-  variable: "--font-instrument",
+const cormorant = Cormorant_Garamond({
+  variable: "--font-cormorant",
   subsets: ["latin"],
-  weight: "400",
+  weight: ["400", "500"],
 });
 
 const description =
@@ -26,7 +25,7 @@ export const metadata: Metadata = {
     url: site.url,
     siteName: site.name,
     type: "website",
-    images: [{ url: "/images/home/landscape.webp", width: 2000, height: 1128 }],
+    images: [{ url: "/images/home/hero.webp", width: 2000, height: 1128 }],
   },
 };
 
@@ -34,15 +33,14 @@ export const viewport: Viewport = {
   width: "device-width",
   initialScale: 1,
   viewportFit: "cover",
-  themeColor: [
-    { media: "(prefers-color-scheme: light)", color: "#fbfaf8" },
-    { media: "(prefers-color-scheme: dark)", color: "#110f0d" },
-  ],
+  themeColor: "#000000",
 };
 
-// Marks repeat views in a session so the home intro only plays once.
+// Marks repeat views in a session so the home intro only plays once,
+// and turns the header black once the page is scrolled off the hero.
 const introOnce =
-  "try{sessionStorage.getItem('intro')?document.documentElement.setAttribute('data-intro-seen',''):sessionStorage.setItem('intro','1')}catch(e){}";
+  "try{sessionStorage.getItem('intro')?document.documentElement.setAttribute('data-intro-seen',''):sessionStorage.setItem('intro','1')}catch(e){}" +
+  "addEventListener('scroll',function(){document.documentElement.toggleAttribute('data-scrolled',scrollY>24)},{passive:true})";
 
 const footerLinks = [
   ["YouTube", links.youtube],
@@ -54,7 +52,7 @@ const footerLinks = [
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="en" suppressHydrationWarning className={`${inter.variable} ${instrument.variable}`}>
+    <html lang="en" suppressHydrationWarning className={cormorant.variable}>
       <head>
         <script dangerouslySetInnerHTML={{ __html: introOnce }} />
       </head>
@@ -65,19 +63,23 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
         >
           Skip to content
         </a>
-        <header className="sticky top-0 z-10 border-b-(length:--hairline) border-line bg-paper/85 pt-[env(safe-area-inset-top)] backdrop-blur-md">
-          <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-x-6 px-5 sm:px-8">
-            <Link href="/" className="display flex min-h-11 items-center text-xl">
-              {site.name}
-            </Link>
+        <header className="site-header">
+          <div className="wrap relative flex h-20 items-center justify-between text-[0.9rem] sm:h-24">
             <Nav />
+            <Link
+              href="/"
+              aria-label={`${site.name}, home`}
+              className="display flex min-h-11 items-center text-3xl sm:absolute sm:left-1/2 sm:-translate-x-1/2"
+            >
+              GS
+            </Link>
           </div>
         </header>
-        <main id="main" className="mx-auto min-h-[70svh] max-w-6xl px-5 sm:px-8">
+        <main id="main" className="min-h-[70svh]">
           {children}
         </main>
-        <footer className="mt-24 border-t-(length:--hairline) border-line pb-[env(safe-area-inset-bottom)]">
-          <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-x-6 gap-y-2 px-5 py-6 text-sm text-ink-3 sm:px-8">
+        <footer className="bg-black pb-[env(safe-area-inset-bottom)] text-white">
+          <div className="wrap flex flex-wrap items-center justify-between gap-x-6 gap-y-2 py-6 text-sm">
             <p>
               © {new Date().getFullYear()} {site.name}
             </p>
@@ -88,7 +90,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
                     href={href}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="flex min-h-11 items-center px-2 transition-colors duration-150 hover:text-ink"
+                    className="flex min-h-11 items-center px-2 underline-offset-4 hover:underline"
                   >
                     {label}
                   </a>

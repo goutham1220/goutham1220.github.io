@@ -25,7 +25,7 @@ export function Gallery() {
             type="button"
             onClick={() => setIndex(i)}
             aria-label={`Open photo ${i + 1} of ${photos.length}`}
-            className="group block w-full cursor-zoom-in overflow-hidden rounded-xl"
+            className="group block w-full cursor-zoom-in overflow-hidden"
           >
             <Image
               src={`/images/gallery/thumb/${photo.id}.webp`}

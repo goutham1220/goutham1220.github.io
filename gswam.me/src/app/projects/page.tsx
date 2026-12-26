@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
+import { Hero } from "@/components/Hero";
 import { links } from "@/data/site";
 
 export const metadata: Metadata = {
@@ -29,18 +30,15 @@ function Project({
   children: React.ReactNode;
 }) {
   return (
-    <section
-      aria-labelledby={id}
-      className="grid gap-x-16 gap-y-8 border-t-(length:--hairline) border-line py-16 md:grid-cols-[20rem_1fr]"
-    >
-      <div className="md:sticky md:top-24 md:self-start">
-        <h2 id={id} className="display text-4xl leading-[1.1]">
-          {title}
-        </h2>
-        <Image {...image} alt={image.alt} sizes="(min-width: 768px) 320px, 100vw" className="photo mt-6 w-full" />
-      </div>
-      <div className="copy space-y-[1.6em] [&_h3]:text-ink [&_h3]:font-medium [&_ul]:mt-3 [&_ul]:list-disc [&_ul]:space-y-2 [&_ul]:pl-5">
-        {children}
+    <section aria-labelledby={id} className="wrap border-b-[6px] border-black py-10 last:border-0">
+      <h2 id={id} className="display text-center text-[clamp(2.25rem,4vw,2.75rem)] leading-[1.2]">
+        {title}
+      </h2>
+      <div className="mt-8 grid gap-x-16 gap-y-8 md:grid-cols-2">
+        <Image {...image} alt={image.alt} sizes="(min-width: 768px) 50vw, 100vw" className="mx-auto w-full max-w-md md:sticky md:top-28 md:self-start" />
+        <div className="space-y-[1.4em] [&_a]:underline [&_a]:decoration-1 [&_a]:underline-offset-4 [&_h3]:font-display [&_h3]:text-xl [&_li]:mt-1.5 [&_ul]:mt-2 [&_ul]:list-disc [&_ul]:pl-5 [&_ul_ul]:list-[circle]">
+          {children}
+        </div>
       </div>
     </section>
   );
@@ -49,25 +47,9 @@ function Project({
 export default function ProjectsPage() {
   return (
     <>
-      <header className="py-12 sm:py-20">
-        <h1 className="display text-[clamp(2.75rem,8vw,5rem)] leading-[1.02]">Projects</h1>
-        <nav aria-label="Projects on this page" className="-mx-2 mt-4 flex flex-wrap text-sm text-ink-3">
-          {[
-            ["refresh-bolivia", "Refresh Bolivia"],
-            ["gooth", "GOOTH"],
-            ["language-workouts", "Language Workouts"],
-            ["photography", "Photography"],
-          ].map(([id, label]) => (
-            <a
-              key={id}
-              href={`#${id}`}
-              className="flex min-h-11 items-center px-2 transition-colors duration-150 hover:text-ink"
-            >
-              {label}
-            </a>
-          ))}
-        </nav>
-      </header>
+      <Hero image="/images/projects/hero.webp">
+        <h1 className="display text-[clamp(3rem,8vw,5rem)] leading-[1.1]">Projects</h1>
+      </Hero>
 
       <Project
         id="refresh-bolivia"
