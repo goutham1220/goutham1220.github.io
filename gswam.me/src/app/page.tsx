@@ -1,30 +1,29 @@
 import Image from "next/image";
 import Link from "next/link";
+import { Hero } from "@/components/Hero";
 import { interests, links, projects, publications, site, skills } from "@/data/site";
 
 const delay = (ms: number, rise = 10) =>
   ({ "--delay": `${ms}ms`, "--rise": `${rise}px` }) as React.CSSProperties;
 
-function SectionHeading({ id, children }: { id: string; children: React.ReactNode }) {
-  return (
-    <h2 id={id} className="display text-3xl leading-[1.15] sm:text-4xl">
-      {children}
-    </h2>
-  );
-}
+const h2 = "display text-[clamp(2.25rem,4vw,2.75rem)] leading-[1.2]";
 
 export default function Home() {
   return (
     <>
-      <section className="grid items-center gap-10 pt-12 sm:pt-20 md:grid-cols-[1fr_20rem] md:gap-16">
-        <div>
-          <h1 className="display intro text-[clamp(2.75rem,8vw,5rem)] leading-[1.02]" style={delay(0, 12)}>
-            {site.name}
-          </h1>
-          <p className="eyebrow intro mt-5" style={delay(80, 8)}>
-            {site.tagline.replaceAll(" | ", " · ")}
-          </p>
-          <div className="copy intro mt-8 space-y-[1.6em] text-lg" style={delay(140, 8)}>
+      <Hero image="/images/home/hero.webp" video="/video/hero.mp4">
+        <h1 className="display intro text-[clamp(2.5rem,7vw,3.9rem)] leading-[1.15]" style={delay(0, 12)}>
+          {site.name}
+        </h1>
+        <hr className="intro mx-auto my-9 w-[5.5rem] border-t border-white" style={delay(80, 0)} />
+        <p className="display intro text-[clamp(1.05rem,2.4vw,1.35rem)] text-white/85" style={delay(140, 8)}>
+          {site.tagline}
+        </p>
+      </Hero>
+
+      <section className="wrap grid items-start gap-x-16 gap-y-10 py-12 md:grid-cols-[1fr_24rem]">
+        <div className="max-w-[46rem]">
+          <div className="display space-y-[1.3em] text-[1.35rem] leading-[1.3] [&_a]:underline [&_a]:decoration-1 [&_a]:underline-offset-4">
             <p>
               I am a graduate of the University of Rochester, with a BA in data science and minors in
               computer science and epidemiology. I hope to learn more about the disparities that
@@ -32,14 +31,30 @@ export default function Home() {
               a passionate and hard-working data science professional and am excited to use what I
               learn on my journey to make a positive impact through data-driven research.
             </p>
+            <p>
+              This website is a collection of my work and personal projects covering a variety of my
+              interests over the years. Some of these include:
+            </p>
           </div>
-          <div className="intro mt-8 flex flex-wrap items-center gap-3" style={delay(200, 6)}>
-            <Link href="/projects/" className="btn btn-primary">
-              See my projects
-            </Link>
-            <Link href="/contact/" className="btn btn-secondary">
-              Contact me
-            </Link>
+          <ul className="bullets my-6 columns-2 gap-x-8 sm:columns-3 lg:columns-5">
+            {interests.map((interest) => (
+              <li key={interest} className="break-inside-avoid">
+                {interest}
+              </li>
+            ))}
+          </ul>
+          <div className="display space-y-[1.3em] text-[1.35rem] leading-[1.3] [&_a]:underline [&_a]:decoration-1 [&_a]:underline-offset-4">
+            <p>
+              If you’re interested in seeing some of my work, feel free to visit my{" "}
+              <Link href="/projects/">projects</Link> page. If you’re interested in purchasing some of
+              my prints, canvases, or photobooks, feel free to visit my{" "}
+              <a href={links.shop} target="_blank" rel="noopener noreferrer">
+                shop
+              </a>
+              . And if you’d like to contact me or support me in any way, visit my{" "}
+              <Link href="/contact/">contact</Link> page.
+            </p>
+            <p>Thanks for visiting!</p>
           </div>
         </div>
         <Image
@@ -47,83 +62,54 @@ export default function Home() {
           alt="Goutham Swaminathan smiling on a hiking trail in a green valley"
           width={960}
           height={1280}
-          priority
-          sizes="(min-width: 768px) 320px, 100vw"
-          className="photo intro mx-auto w-full max-w-sm md:max-w-none"
-          style={delay(140, 0)}
+          sizes="(min-width: 768px) 384px, 80vw"
+          className="mx-auto aspect-square w-full max-w-sm rounded-full object-cover object-[50%_35%]"
         />
       </section>
 
-      <section aria-labelledby="about" className="mt-24 grid gap-x-16 gap-y-6 md:grid-cols-[14rem_1fr]">
-        <SectionHeading id="about">About this site</SectionHeading>
-        <div className="copy space-y-[1.6em]">
-          <p>
-            This website is a collection of my work and personal projects covering a variety of my
-            interests over the years. Some of these include:
-          </p>
-          <ul className="flex flex-wrap gap-x-2 gap-y-1 text-ink">
-            {interests.map((interest, i) => (
-              <li key={interest}>
-                {interest}
-                {i < interests.length - 1 && (
-                  <span aria-hidden="true" className="ml-2 text-ink-3">
-                    ·
-                  </span>
-                )}
-              </li>
-            ))}
-          </ul>
-          <p>
-            If you’re interested in seeing some of my work, feel free to visit my{" "}
-            <Link href="/projects/">projects</Link> page. If you’re interested in purchasing some of my
-            prints, canvases, or photobooks, feel free to visit my{" "}
-            <a href={links.shop} target="_blank" rel="noopener noreferrer">
-              shop
-            </a>
-            . And if you’d like to contact me or support me in any way, visit my{" "}
-            <Link href="/contact/">contact</Link> page.
-          </p>
-          <p>Thanks for visiting!</p>
-        </div>
-      </section>
+      <div className="bar" />
 
-      <Image
-        src="/images/home/landscape.webp"
-        alt="Aerial view of a mountain lake surrounded by forest"
-        width={2000}
-        height={1128}
-        sizes="(min-width: 1152px) 1088px, 100vw"
-        className="photo mt-24 w-full"
-      />
-
-      <section aria-labelledby="skills" className="mt-24">
-        <SectionHeading id="skills">My skills</SectionHeading>
-        <div className="mt-10 space-y-12">
+      <section aria-labelledby="skills" className="wrap py-10">
+        <h2 id="skills" className={h2}>
+          My Skills
+        </h2>
+        <div className="mt-4 grid gap-x-10 gap-y-8 md:grid-cols-3">
           {skills.map((group) => (
-            <div key={group.group} className="grid gap-x-16 gap-y-3 md:grid-cols-[14rem_1fr]">
-              <h3 className="eyebrow pt-3.5">{group.group}</h3>
-              <dl className="divide-y-(length:--hairline) divide-line border-y-(length:--hairline) border-line">
+            <div key={group.group}>
+              <h3 className="display text-xl underline decoration-1 underline-offset-4">{group.group}</h3>
+              <ul className="bullets mt-6">
                 {group.rows.map((row) => (
-                  <div key={row.term} className="grid gap-x-8 gap-y-1 py-3 sm:grid-cols-[13rem_1fr]">
-                    <dt className="font-medium">{row.term}</dt>
-                    <dd className="text-ink-2">{row.detail}</dd>
-                  </div>
+                  <li key={row.term}>
+                    {row.term}
+                    <ul>
+                      <li>{row.detail}</li>
+                    </ul>
+                  </li>
                 ))}
-              </dl>
+              </ul>
             </div>
           ))}
         </div>
       </section>
 
-      <section aria-labelledby="publications" className="mt-24 grid gap-x-16 gap-y-6 md:grid-cols-[14rem_1fr]">
-        <SectionHeading id="publications">Publications</SectionHeading>
-        <ol className="divide-y-(length:--hairline) divide-line border-y-(length:--hairline) border-line">
+      <div className="bar" />
+
+      <section aria-labelledby="publications" className="wrap py-10">
+        <h2 id="publications" className={h2}>
+          Publications
+        </h2>
+        <ol className="mt-6 grid gap-x-10 gap-y-8 md:grid-cols-3">
           {publications.map((pub) => (
-            <li key={pub.url} className="py-4">
-              <a href={pub.url} target="_blank" rel="noopener noreferrer" className="link font-medium text-pretty">
+            <li key={pub.url}>
+              <a
+                href={pub.url}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="display text-xl leading-[1.25] underline decoration-1 underline-offset-4"
+              >
                 {pub.title}
               </a>
-              <p className="mt-1 text-sm text-ink-3">
+              <p className="mt-2 text-ink-3">
                 {pub.venue} · {pub.date}
               </p>
             </li>
@@ -131,44 +117,53 @@ export default function Home() {
         </ol>
       </section>
 
-      <section aria-labelledby="projects" className="mt-24">
-        <div className="flex flex-wrap items-baseline justify-between gap-x-6 gap-y-2">
-          <SectionHeading id="projects">Projects</SectionHeading>
-          <Link href="/projects/" className="link text-sm">
-            All projects
+      <Image
+        src="/images/home/skyline.webp"
+        alt="The New York skyline at dusk"
+        width={2000}
+        height={500}
+        sizes="100vw"
+        className="h-60 w-full object-cover"
+      />
+
+      <section aria-labelledby="projects" className="wrap py-12 text-center">
+        <h2 id="projects" className={h2}>
+          <Link href="/projects/" className="underline decoration-1 underline-offset-8">
+            Projects
           </Link>
-        </div>
-        <ul className="mt-10 grid gap-x-8 gap-y-12 sm:grid-cols-2">
+        </h2>
+        <ul className="mt-12 grid grid-cols-2 gap-x-8 gap-y-10 lg:grid-cols-4">
           {projects.map((project) => (
             <li key={project.id}>
-              <Image
-                src={project.image}
-                alt=""
-                width={project.width}
-                height={project.height}
-                sizes="(min-width: 640px) 50vw, 100vw"
-                className="photo aspect-[16/9] w-full object-cover"
-              />
-              <h3 className="mt-4 text-lg font-medium">
-                <Link href={`/projects/#${project.id}`} className="link">
-                  {project.title}
-                </Link>
-              </h3>
-              <p className="copy mt-1.5">{project.blurb}</p>
+              <Link href={`/projects/#${project.id}`} className="tile block">
+                <Image
+                  src={project.image}
+                  alt=""
+                  width={project.width}
+                  height={project.height}
+                  sizes="(min-width: 1024px) 25vw, 50vw"
+                  className="aspect-square w-full object-cover"
+                />
+                <h3 className="display mt-4 text-2xl">{project.title}</h3>
+              </Link>
             </li>
           ))}
         </ul>
       </section>
 
-      <section aria-labelledby="shop" className="mt-24 grid items-center gap-x-16 gap-y-8 md:grid-cols-[14rem_1fr]">
+      <div className="bar" />
+
+      <section aria-labelledby="shop" className="wrap grid items-center gap-x-16 gap-y-8 py-12 md:grid-cols-[20rem_1fr]">
         <div>
-          <SectionHeading id="shop">My shop</SectionHeading>
-          <p className="copy mt-4">
+          <h2 id="shop" className={h2}>
+            My Shop
+          </h2>
+          <p className="mt-4">
             A place for you to purchase some of my photobooks and prints, in canvas or poster form.
             Thank you for supporting my work.
           </p>
-          <a href={links.shop} target="_blank" rel="noopener noreferrer" className="btn btn-secondary mt-6">
-            Shop prints on Darkroom<span aria-hidden="true">↗</span>
+          <a href={links.shop} target="_blank" rel="noopener noreferrer" className="btn btn-primary mt-6">
+            my shop
           </a>
         </div>
         <div className="grid grid-cols-3 gap-3 sm:gap-4">
@@ -180,7 +175,7 @@ export default function Home() {
               width={900}
               height={600}
               sizes="(min-width: 768px) 280px, 33vw"
-              className="photo aspect-[3/2] w-full object-cover"
+              className="aspect-[3/2] w-full object-cover"
             />
           ))}
         </div>

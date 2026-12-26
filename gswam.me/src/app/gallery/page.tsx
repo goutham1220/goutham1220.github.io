@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { Gallery } from "@/components/Gallery";
-import photos from "@/data/gallery.json";
+import { Hero } from "@/components/Hero";
 import { links } from "@/data/site";
 
 export const metadata: Metadata = {
@@ -11,16 +11,17 @@ export const metadata: Metadata = {
 export default function GalleryPage() {
   return (
     <>
-      <header className="flex flex-wrap items-end justify-between gap-x-8 gap-y-4 py-12 sm:py-20">
-        <div>
-          <h1 className="display text-[clamp(2.75rem,8vw,5rem)] leading-[1.02]">Gallery</h1>
-          <p className="mt-3 text-ink-3">{photos.length} photographs, film and digital</p>
-        </div>
-        <a href={links.shop} target="_blank" rel="noopener noreferrer" className="btn btn-secondary">
-          Buy prints on Darkroom<span aria-hidden="true">↗</span>
+      <Hero image="/images/home/landscape.webp">
+        <h1 className="display text-[clamp(3rem,8vw,4.5rem)] leading-[1.1] underline decoration-2 underline-offset-[10px]">
+          Gallery
+        </h1>
+        <a href={links.shop} target="_blank" rel="noopener noreferrer" className="btn btn-secondary mt-10">
+          my shop
         </a>
-      </header>
-      <Gallery />
+      </Hero>
+      <div className="wrap py-10">
+        <Gallery />
+      </div>
     </>
   );
 }
